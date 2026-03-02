@@ -1,0 +1,17 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: moneymanager
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/money_manager_db?useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true&characterEncoding=UTF-8
+    username: root
+    password: truong2901
+    driver-class-name: com.mysql.cj.jdbc.Driver 
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

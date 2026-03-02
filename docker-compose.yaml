@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # Container chạy MySQL
+  mysql-money-manager:
+    image: mysql:8.0
+    container_name: money-manager-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: truong2901
+      MYSQL_DATABASE: money_manager_db # Tự động tạo DB
+      MYSQL_USER: dev_user
+      MYSQL_PASSWORD: truong2901
+    ports:
+      - "3306:3306"
+    volumes:
+      - money_tracker_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+
+  # Container quản lý DB
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: money-manager-pma
+    restart: always
+    environment:
+      PMA_HOST: mysql-money-manager
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql-money-manager
+
+volumes:
+  money_tracker_data:
